@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#131412">
+<meta name="description" content="MOTO50 is an independent digital garage. Three pilot motorcycles, presented in studio renders and explored in 3D.">
+<title>MOTO50 &#8212; The Digital Garage</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./access.css">
+
+<link rel="icon" href="./mark.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MOTO50 — The Digital Garage">
+<meta property="og:description" content="Three motorcycles in real-time 3D. Orbit the Panigale V4 S, YZ450F and Street Bob 117.">
+<meta property="og:image" content="https://smartworker08.github.io/Moto50/ducati.webp">
+<meta property="og:url" content="https://smartworker08.github.io/Moto50/">
+</head>
+<body>
+<a href="#showroom" class="skip-link">Skip to showroom</a>
+<header class="site-head"><a href="#showroom" class="wordmark" aria-label="MOTO50 home">MOTO<span>50</span></a><nav class="main-nav" aria-label="Main"><a href="#showroom">Showroom</a><a href="#garage">The archive</a></nav><span class="head-edition">GARAGE FILE / 001</span></header>
+<main>
+<section class="hero" id="showroom" aria-labelledby="bike-name">
+<div class="hero-copy"><p class="eyebrow"><span id="bike-index">01</span> / <span id="bike-category">SUPERSPORT</span></p><h1 id="bike-name">Panigale V4 S</h1><p id="bike-line">A fairing drawn around speed.</p></div>
+<div class="stage">
+<img id="stage-poster" src="./ducati.webp" width="2240" height="1260" fetchpriority="high" alt="Red Ducati Panigale V4 S seen from the front right, with a dark windscreen and gold forks.">
+<canvas aria-describedby="keyboard-hint" id="model-canvas" hidden aria-label="Interactive motorcycle model"></canvas><span id="keyboard-hint" hidden>Arrow keys rotate. Plus and minus zoom. Home resets the view. Escape closes 3D.</span>
+<div class="stage-fallback" aria-hidden="true">MOTO50</div>
+<div class="stage-overlay"><p id="viewer-status" role="status" aria-live="polite"></p><button id="load-model" type="button">Explore in 3D <span aria-hidden="true">&#8599;</span></button></div>
+</div>
+<div class="hero-meta"><span>FIG. 01&#8212;03 / MODEL STUDIES</span><span>STUDIO LIGHTING / INTERACTIVE</span></div>
+<div class="view-controls" role="group" aria-label="3D camera angles" hidden>
+<button type="button" data-view="three-quarter" aria-pressed="true">3/4</button><button type="button" data-view="side" aria-pressed="false">Side</button><button type="button" data-view="front" aria-pressed="false">Front</button><button type="button" data-view="detail" aria-pressed="false">Detail</button>
+</div>
+<noscript><p class="no-js">Interactive views need JavaScript. The studio poster and garage notes are still available.</p></noscript>
+<div class="bike-rail" role="group" aria-label="Choose a motorcycle">
+<button type="button" data-bike="ducati" aria-pressed="true"><span>01 / DUCATI</span><strong>Panigale V4 S</strong></button>
+<button type="button" data-bike="yamaha" aria-pressed="false"><span>02 / YAMAHA</span><strong>YZ450F</strong></button>
+<button type="button" data-bike="harley" aria-pressed="false"><span>03 / HARLEY-DAVIDSON</span><strong>Street Bob 117</strong></button>
+</div>
+</section>
+<section class="editorial" id="garage" aria-labelledby="archive-title">
+<div class="editorial-grid"><div><p class="eyebrow">THE ARCHIVE / <span id="study-number">01</span></p><h2 id="archive-title">Closer look.</h2></div><div><p id="bike-story">Follow the red from the nose to the upswept tail. Just below the tank, the fairing cuts away to reveal the round, bronze-colored engine cover.</p><p class="archive-note">Three pilot models in development. The collection will grow to include up to 50 motorcycles.</p></div></div>
+</section>
+
+<section class="plates" aria-label="Model downloads">
+<article>
+<button type="button" class="study" data-open="ducati" aria-label="View Panigale V4 S in the showroom">
+<span class="crop"><img loading="lazy" decoding="async" src="./ducati.webp" width="2240" height="1260" alt="Front fairing and gold fork"></span>
+<span class="study-caption"><span>01 / Panigale V4 S</span><span aria-hidden="true">↗</span></span>
+</button>
+<div class="data"><span>3,364,000 triangles</span><a download href="./ducati.glb" aria-label="Download Panigale V4 S, GLB file, 22.2 megabytes">GLB ↓ 22.2 MB</a></div>
+</article>
+<article>
+<button type="button" class="study" data-open="yamaha" aria-label="View YZ450F in the showroom">
+<span class="crop"><img loading="lazy" decoding="async" src="./yamaha.webp" width="2240" height="1260" alt="Engine and frame"></span>
+<span class="study-caption"><span>02 / YZ450F</span><span aria-hidden="true">↗</span></span>
+</button>
+<div class="data"><span>892,404 triangles</span><a download href="./yamaha.glb" aria-label="Download YZ450F, GLB file, 9.1 megabytes">GLB ↓ 9.1 MB</a></div>
+</article>
+<article>
+<button type="button" class="study" data-open="harley" aria-label="View Street Bob 117 in the showroom">
+<span class="crop"><img loading="lazy" decoding="async" src="./harley.webp" width="2240" height="1260" alt="Tank and cylinder fins"></span>
+<span class="study-caption"><span>03 / Street Bob 117</span><span aria-hidden="true">↗</span></span>
+</button>
+<div class="data"><span>1,428,514 triangles</span><a download href="./harley.glb" aria-label="Download Street Bob 117, GLB file, 7.6 megabytes">GLB ↓ 7.6 MB</a></div>
+</article>
+<p class="credit">3D models and studio images by <a href="https://github.com/SmartWorker08/Moto50/blob/main/ASSETS.md">SmartWorker08</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 ↗</a></p>
+</section>
+</main>
+<footer class="site-foot"><span>MOTO50 / DIGITAL GARAGE</span><a href="https://github.com/SmartWorker08/Moto50">GitHub ↗</a><a href="#showroom">Back to the showroom &#8593;</a></footer>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+/* Keep display:grid/flex from revealing inactive controls on first paint. */
+[hidden]:not([hidden="until-found" i]) {
+  display: none !important;
+}
+
+.stage-fallback { display: none; }
+
+/* Preserve the poster's grid cell if the image request fails. */
+.stage[data-poster="missing"] #stage-poster {
+  visibility: hidden;
+}
+
+.stage[data-poster="missing"]::before {
+  content: "";
+  grid-area: 1 / 1;
+  place-self: stretch;
+  pointer-events: none;
+  background: radial-gradient(circle closest-side,
+    transparent 64%, #f7f5eb33 64% calc(64% + 1px),
+    transparent calc(64% + 1px) 85%, #f7f5eb1c 85% calc(85% + 1px),
+    transparent calc(85% + 1px));
+}
+
+.stage[data-poster="missing"] .stage-fallback {
+  display: block;
+  grid-area: 1 / 1;
+  place-self: center;
+  color: var(--paper, #f7f5eb);
+  font: italic 900 clamp(1.5rem, 5vw, 5rem)/1 system-ui, sans-serif;
+  letter-spacing: -.075em;
+  pointer-events: none;
+}
+
+/* The paragraph only exists when the browser parses noscript as HTML. */
+.hero:has(noscript > .no-js) :is(.stage-overlay, .view-controls, .bike-rail) {
+  display: none;
+}
+
+noscript:has(> .no-js) { grid-column: 1 / -1; }
+
+noscript > .no-js {
+  margin: 1rem auto;
+  padding: .75rem 1rem;
+  max-width: 62ch;
+  border-inline-start: .2rem solid var(--acid, #e6ff3a);
+  background: var(--ink, #10100f);
+  color: var(--paper, #f7f5eb);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+/* Two-tone ring against the light, dark and highlighted surfaces. */
+:focus-visible {
+  outline: 3px solid var(--acid, #e6ff3a);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--ink, #10100f);
+}
+
+:is(.bike-rail button, #model-canvas):focus-visible {
+  outline-offset: -5px;
+  box-shadow: inset 0 0 0 2px var(--ink, #10100f);
+}
+
+/* Camera buttons sit only 2px apart, and the active one changes color. */
+:where(.view-controls button, #load-model):focus-visible {
+  outline-color: currentColor;
+  outline-offset: -5px;
+  box-shadow: none;
+}
+
+@media (forced-colors: active) {
+  :focus-visible { outline-color: Highlight; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html, .bike-rail { scroll-behavior: auto !important; }
+  .hero, .hero *, .hero *::before, .hero *::after, .skip-link {
+    transition: none !important;
+    animation-duration: .01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
+}

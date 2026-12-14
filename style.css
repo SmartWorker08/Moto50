@@ -1,0 +1,575 @@
+/* MOTO50 / Garage file 001 */
+:root {
+  color-scheme: dark;
+  --ink: #10100f;
+  --paper: #f7f5eb;
+  --acid: #e6ff3a;
+  --muted: #b7b7ad;
+  --rule: #393935;
+  --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --display: "Arial Black", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --edge: clamp(1.25rem, 4vw, 7rem);
+  --head: clamp(4.5rem, 5.65vw, 7rem);
+  --rail: clamp(6.75rem, 8.6vw, 11rem);
+  --frame: clamp(44vw, 100svh - var(--head) - var(--rail), 57vw);
+}
+@supports not (height: 1svh) {
+  :root { --frame: clamp(44vw, 100vh - var(--head) - var(--rail), 57vw); }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body, p, h1, h2 { margin: 0; }
+body {
+  background: var(--ink);
+  color: var(--paper);
+  font: 1rem/1.45 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+::selection { color: var(--ink); background: var(--acid); }
+a { color: inherit; text-decoration: none; }
+button {
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  appearance: none;
+}
+button:disabled { cursor: default; }
+a, button { -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none; }
+.skip-link {
+  position: fixed;
+  inset: 1rem auto auto 1rem;
+  z-index: 20;
+  padding: .8rem 1rem;
+  background: var(--ink);
+  transform: translateY(calc(-100% - 2rem));
+}
+.skip-link:focus { transform: none; }
+
+/* Masthead */
+.site-head, .site-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-inline: var(--edge);
+  gap: 1rem;
+}
+.site-head {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  min-height: var(--head);
+}
+.wordmark {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: 1000 clamp(1.6rem, 2.45vw, 3.6rem)/1 var(--display);
+  letter-spacing: -.078em;
+  -webkit-text-stroke: .03em;
+  transform: skewX(-13deg) scaleX(1.09);
+  transform-origin: left center;
+}
+.wordmark::before {
+  content: "";
+  width: .32em;
+  height: .71em;
+  margin-right: .07em;
+  border-inline: .12em solid var(--acid);
+}
+.wordmark span { color: var(--acid); padding-left: .05em; }
+.main-nav { display: flex; gap: clamp(1.25rem, 3.4vw, 5rem); }
+.main-nav a, .site-foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: clamp(.78rem, 1vw, 1rem);
+  font-weight: 700;
+  letter-spacing: -.015em;
+}
+.head-edition, .eyebrow, .hero-meta, .bike-rail span, .site-foot > span {
+  font: 500 clamp(.6875rem, .86vw, 1rem)/1.3 var(--mono);
+  letter-spacing: .065em;
+  text-transform: uppercase;
+}
+.head-edition {
+  color: var(--muted);
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+}
+.head-edition::before {
+  content: "";
+  width: 2.45em;
+  height: 1em;
+  transform: skewX(-18deg);
+  background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 5px);
+}
+
+/* Keep the 3D drawing surface and its still in the exact same frame. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  scroll-margin-top: var(--head);
+}
+.stage {
+  display: grid;
+  grid-template: var(--frame) auto / minmax(0, 1fr);
+  position: relative;
+  background: #313131;
+}
+body:is([data-viewer="poster"], [data-viewer="error"]) .stage {
+  touch-action: pan-y pinch-zoom;
+}
+#stage-poster, #model-canvas, .stage::after {
+  grid-area: 1 / 1;
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+}
+#stage-poster {
+  object-fit: cover;
+  object-position: 50% 63%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+#model-canvas { cursor: grab; }
+#model-canvas:active { cursor: grabbing; }
+.stage::after {
+  content: "";
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 33% 65% at 0 2%, #10100fc2 57%, transparent),
+    linear-gradient(#10100f55, transparent 25%);
+}
+.hero-copy, .hero-meta {
+  position: absolute;
+  z-index: 1;
+  top: var(--edge);
+  pointer-events: none;
+}
+.hero-copy { left: var(--edge); }
+.hero-copy .eyebrow { color: var(--acid); }
+#bike-index { font-weight: 700; }
+#bike-category { margin-left: .2em; }
+#bike-name, #archive-title {
+  font: 900 4.55vw/.92 var(--display);
+  letter-spacing: -.062em;
+  margin-left: -.035em;
+}
+#bike-name {
+  text-transform: uppercase;
+  margin-top: .235em;
+  max-width: 5.25em;
+  margin-left: -.1em;
+  letter-spacing: -.046em;
+  transform: skewX(-7deg) scaleX(.86);
+  transform-origin: left bottom;
+  -webkit-text-stroke: .008em;
+}
+#bike-line {
+  margin-top: clamp(.8rem, 1.1vw, 2.5rem);
+  font-size: clamp(.875rem, 1.16vw, 1.6rem);
+  letter-spacing: -.018em;
+}
+.hero-meta {
+  right: var(--edge);
+  display: grid;
+  row-gap: .35em;
+  text-align: end;
+  font-size: clamp(.625rem, .75vw, .95rem);
+  color: #e5e5dd;
+}
+.hero-meta::after {
+  content: "";
+  height: .85em;
+  margin-top: 1.1em;
+  background:
+    repeating-linear-gradient(to left, currentColor 0 1px, transparent 1px 5em),
+    repeating-linear-gradient(to left, currentColor 0 1px, transparent 1px 1em) right top / 100% 42% no-repeat;
+}
+
+/* Viewer actions stay clear of both wheels. */
+.stage-overlay, .view-controls {
+  position: absolute;
+  bottom: calc(var(--edge) * .8);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  color: var(--ink);
+}
+.stage-overlay {
+  left: var(--edge);
+  align-items: flex-start;
+  flex-direction: column;
+  gap: .6rem;
+}
+#viewer-status {
+  max-width: 19vw;
+  font-size: clamp(.8rem, .97vw, 1.2rem);
+  font-weight: 500;
+  line-height: 1.3;
+}
+#viewer-status:empty { margin-bottom: -.6rem; }
+#load-model {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(1rem, 2.75vw, 4rem);
+  padding: .95em 1.25em;
+  min-height: 48px;
+  background: var(--acid);
+  color: var(--ink);
+  font-size: clamp(.92rem, 1.15vw, 1.45rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.025em;
+}
+#load-model > [aria-hidden="true"] { display: none; }
+#load-model::after {
+  content: "";
+  width: .83em;
+  height: .83em;
+  border-top: 2px solid;
+  border-right: 2px solid;
+  background: linear-gradient(135deg, transparent calc(50% - 1px), currentColor calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px));
+}
+body[data-viewer="ready"] #load-model::after { transform: rotate(180deg); }
+body[data-viewer="loading"] #load-model { cursor: progress; }
+.stage[data-poster="missing"] #viewer-status { color: var(--paper); }
+.view-controls { right: var(--edge); gap: 2px; }
+.view-controls button {
+  min-height: 48px;
+  min-width: 3.3rem;
+  padding: .8em 1.3em;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  font-size: clamp(.82rem, .95vw, 1.2rem);
+  text-align: center;
+}
+.view-controls button[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--acid);
+}
+
+/* In 3D, even the most tightly cropped view gets an unobstructed canvas.
+   The controls share a single dock immediately below the drawing surface. */
+@media (width > 50rem) {
+  [data-viewer="ready"] .hero {
+    --dock: clamp(5rem, 6vw, 8rem);
+    --caption: clamp(3.25rem, 4.4vw, 6rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-viewer="ready"] .hero-copy {
+    position: static;
+    min-height: var(--caption);
+    display: flex;
+    align-items: center;
+    padding-inline: var(--edge);
+    gap: 1.25rem;
+    background: #313131;
+  }
+  [data-viewer="ready"] #bike-name {
+    font-size: clamp(1.45rem, 2.2vw, 3.25rem);
+    max-width: none;
+    margin: 0;
+  }
+  [data-viewer="ready"] :is(.hero-meta, #bike-line),
+  [data-viewer="ready"] .stage::after { display: none; }
+  [data-viewer="ready"] .stage {
+    grid-area: 2 / 1;
+    grid-template-rows: max(22rem, var(--frame) - var(--dock) - var(--caption)) var(--dock);
+  }
+  [data-viewer="ready"] .stage-overlay {
+    grid-area: 2 / 1;
+    position: static;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1.25rem;
+    background: #e8e8e8;
+    padding-inline: var(--edge);
+  }
+  [data-viewer="ready"] #viewer-status { max-width: 30vw; }
+  [data-viewer="ready"] .view-controls {
+    grid-area: 2 / 1;
+    position: static;
+    place-self: end;
+    min-height: var(--dock);
+    margin-right: var(--edge);
+  }
+}
+
+/* Index */
+.bike-rail {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  min-height: var(--rail);
+}
+.bike-rail button {
+  display: grid;
+  gap: .5rem;
+  align-content: center;
+  position: relative;
+  padding: 1.2rem var(--edge);
+}
+.bike-rail button + button { border-left: 1px solid var(--rule); }
+.bike-rail span { color: var(--muted); }
+.bike-rail strong {
+  font-size: clamp(1.35rem, 2.15vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -.05em;
+}
+.bike-rail button[aria-pressed="true"] { background: #20201d; }
+.bike-rail button[aria-pressed="true"] span { color: var(--acid); }
+.bike-rail button[aria-pressed="true"]::before {
+  content: "";
+  height: .25rem;
+  background: var(--acid);
+  position: absolute;
+  inset: 0 0 auto;
+}
+.bike-rail button::after {
+  content: "";
+  position: absolute;
+  right: var(--edge);
+  top: 50%;
+  width: .85rem;
+  height: .85rem;
+  border: 1px solid #858580;
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+.bike-rail button[aria-pressed="true"]::after {
+  background: radial-gradient(circle closest-side, var(--acid) 55%, transparent 58%);
+  border-color: var(--acid);
+}
+
+/* Printed notes */
+.editorial {
+  padding: clamp(4rem, 8vw, 12rem) var(--edge);
+  background: var(--paper);
+  color: var(--ink);
+}
+.editorial-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--edge);
+}
+.editorial .eyebrow {
+  display: flex;
+  gap: .9rem;
+  align-items: center;
+  font-weight: 700;
+}
+.editorial .eyebrow::before {
+  content: "";
+  width: 1.5rem;
+  height: .85em;
+  transform: skewX(-15deg);
+  background: repeating-linear-gradient(to right, currentColor 0 4px, transparent 4px 6px);
+}
+#archive-title {
+  margin-top: .36em;
+  max-width: 5.7em;
+  font-size: clamp(3.75rem, 7vw, 12rem);
+  line-height: .96;
+  text-wrap: balance;
+}
+#bike-story {
+  max-width: 31ch;
+  font-size: clamp(1.4rem, 2.3vw, 3.5rem);
+  line-height: 1.18;
+  letter-spacing: -.04em;
+  text-wrap: pretty;
+}
+.archive-note {
+  border-top: 1px solid #bcbcb1;
+  margin-top: clamp(1.5rem, 3vw, 5rem);
+  padding-top: 1.3em;
+  font-size: clamp(.92rem, 1.1vw, 1.4rem);
+  color: #51514b;
+}
+.site-foot { min-height: var(--head); }
+.site-foot > span { color: var(--muted); }
+
+@media (hover: hover) {
+  .main-nav a:hover, .site-foot a:hover { color: var(--acid); }
+  .bike-rail button[aria-pressed="false"]:hover { background: #292928; }
+  .bike-rail button[aria-pressed="false"]:hover::after { border-color: var(--paper); }
+  #load-model:enabled:hover { background: var(--ink); color: var(--acid); }
+  .view-controls button[aria-pressed="false"]:hover { color: var(--acid); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  a, button { transition: color .18s, background-color .18s; }
+}
+
+@media (min-aspect-ratio: 17/10) {
+  :root {
+    --head: clamp(4rem, 5vw, 7rem);
+    --rail: clamp(5.75rem, 7.25vw, 11rem);
+  }
+}
+/* On panoramic displays, extend the studio floor, not the motorcycle. */
+@media (min-width: 64rem) and (min-aspect-ratio: 2/1) {
+  :root { --frame: clamp(30vw, 100vh - var(--head) - var(--rail), 44vw); }
+  .stage:not([data-poster="missing"]) {
+    background: linear-gradient(#343434, #414141 20%, #5d5d5d 34%, #aaa 47%, #d2d2d2 55%, #e8e8e8 70%);
+  }
+  #stage-poster {
+    width: min(100%, var(--frame) * 2.24);
+    justify-self: center;
+    mask-image: linear-gradient(to right, transparent, black 17% 83%, transparent);
+  }
+  .hero-copy, .hero-meta { top: 2.8vw; }
+  .stage::after {
+    background: radial-gradient(ellipse 32% 78% at 0 0, #10100fd4 65%, transparent);
+  }
+}
+@media (max-width: 62rem) {
+  :root { --rail: 6rem; --head: 4.25rem; }
+  .head-edition::before, .bike-rail button::after { display: none; }
+  .bike-rail button { padding: 1rem 3vw; }
+  .view-controls button { padding-inline: 1em; }
+}
+@media (50rem < width <= 64rem) {
+  .stage::after {
+    background:
+      radial-gradient(ellipse 32% 67% at 0 3%, #10100fd4 65%, transparent),
+      linear-gradient(#10100f55, transparent 25%);
+  }
+  #bike-line { max-width: 19vw; font-size: .82rem; text-wrap: balance; }
+}
+@media (max-width: 50rem) {
+  :root {
+    --edge: max(1.15rem, 5vw);
+    --head: 4rem;
+    --frame: clamp(46vw, 58vh, 89vw);
+  }
+  .site-head { display: flex; }
+  .head-edition, .hero-meta { display: none; }
+  .hero-copy {
+    position: static;
+    background: linear-gradient(#1b1b19, #313131);
+    padding: 1.8rem var(--edge) .9rem;
+  }
+  #bike-name {
+    max-width: none;
+    font-size: 10.6vw;
+    margin-top: .3em;
+    margin-left: -.08em;
+    transform: skewX(-7deg) scaleX(.92);
+  }
+  [data-bike="harley"] #bike-name {
+    font-size: 9.35vw;
+    line-height: 9.752vw;
+    margin-top: 3.18vw;
+  }
+  #bike-line { margin-top: .8rem; }
+  .stage::after { background: linear-gradient(#313131, transparent 12%); }
+  .stage-overlay, .view-controls {
+    position: static;
+    background: #e8e8e8;
+    padding: .5rem var(--edge) 1.15rem;
+  }
+  .stage-overlay {
+    grid-area: 2 / 1;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    background: linear-gradient(#ededed, #e8e8e8 40%);
+  }
+  #viewer-status { max-width: 45%; }
+  .stage-overlay:has(#viewer-status:empty) { gap: 0; }
+  #viewer-status:empty { margin: 0; width: 0; }
+  #load-model { flex: 0 0 auto; padding: 1em; }
+  #viewer-status:empty + #load-model { flex-grow: 1; }
+  .stage[data-poster="missing"] #viewer-status { color: var(--ink); }
+  .view-controls { padding-top: 0; }
+  .view-controls button { flex: 1; }
+  .bike-rail span { font-size: clamp(.625rem, 1.56vw, .72rem); letter-spacing: .03em; }
+  .bike-rail strong { font-size: clamp(.88rem, 3.65vw, 1.4rem); }
+  .editorial-grid { grid-template-columns: 1fr; gap: 2rem; }
+  #archive-title { font-size: clamp(3.5rem, 15vw, 5.75rem); }
+  #bike-story { max-width: 38ch; }
+}
+@media (max-width: 50rem) and (max-height: 31rem) {
+  .hero-copy {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 1rem;
+  }
+  #bike-name, [data-bike="harley"] #bike-name { margin: 0; font-size: 5vw; line-height: 1; }
+  #bike-line { display: none; }
+}
+@media (max-width: 32rem) {
+  :root { --head: 3.75rem; --rail: 5.75rem; }
+  .wordmark { font-size: 1.38rem; }
+  .main-nav { gap: .85rem; }
+  .main-nav a, .site-foot a { font-size: .75rem; }
+  .hero-copy { padding-top: 1.5rem; padding-bottom: .45rem; }
+  .stage-overlay { gap: .6rem; }
+  .bike-rail button {
+    grid-template-rows: 1fr auto;
+    align-content: start;
+    padding: 1rem 2.3vw 1.25rem;
+  }
+  .bike-rail span { max-width: 14ch; }
+  .site-foot > span { font-size: .59rem; letter-spacing: .025em; }
+  .editorial { padding-block: 3.25rem; }
+}
+
+/* Detail plates and downloadable editions */
+.wordmark {letter-spacing:-.055em}
+#bike-name {letter-spacing:-.043em}
+@media(min-width:50.01rem){
+ body:not([data-viewer="ready"]) #bike-name {font-size:4.08vw;transform:skewX(-7deg) scaleX(.81)}
+ .hero-copy {top:3.15vw}
+ #bike-line {max-width:19vw;text-shadow:0 1px 5px #000b}
+ .stage::after{background:radial-gradient(ellipse 32% 67% at 0 2%,#10100fd1 57%,transparent),linear-gradient(#10100f44,transparent 25%)}
+}
+#archive-title {letter-spacing:-.055em;max-width:6.7em}
+.editorial{padding-bottom:clamp(2rem,4vw,6rem)}
+.plates{background:var(--paper);color:var(--ink);padding:0 var(--edge) clamp(2rem,4vw,6rem);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.55vw}
+.plates article{min-width:0}
+.study,.crop,.crop img{display:block;width:100%}
+.crop{position:relative;overflow:hidden;aspect-ratio:1.42;background:#242422}
+.crop img{height:100%;object-fit:cover;transform:scale(2.32);transform-origin:72% 54%}
+.study[data-open=yamaha] img{transform-origin:47% 65%;transform:scale(2.48)}
+.study[data-open=harley] img{transform-origin:49% 53%;transform:scale(2.64)}
+.study-caption,.data{display:flex;align-items:center;justify-content:space-between}
+.study-caption{font-size:clamp(1.16rem,1.8vw,3rem);font-weight:700;letter-spacing:-.045em;padding:.6em 0;border-bottom:1px solid #bcbcb1}
+.data,.credit{font:500 clamp(.7rem,.9vw,1.1rem)/1.4 var(--mono)}
+.data a,.credit a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.credit{grid-column:1/-1;color:#42423a}
+.plates :focus-visible{outline:3px solid #1b47cc;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+ .crop img{transition:scale .7s cubic-bezier(.2,.8,.2,1)}
+ .study:is(:hover,:focus-visible) img{scale:1.07}
+}
+@media(max-width:50rem){
+ .plates{grid-template-columns:1fr;gap:1.5rem}
+ .crop{aspect-ratio:1.82}
+ .site-foot{flex-wrap:wrap;gap:.45rem;padding-block:.8rem}
+ .site-foot span{flex-basis:100%}
+ .wordmark{font-size:clamp(1.1rem,5.6vw,1.6rem)}
+}
+
+body[data-viewer="loading"] .stage::before{content:"";position:absolute;inset:auto 0 0;height:4px;z-index:2;background:linear-gradient(to right,var(--acid) var(--loaded,0%),#1114 var(--loaded,0%))}
+@media(max-width:50rem){.view-controls button{min-width:0;padding-inline:.38rem}}
+@media(max-width:360px){.main-nav{gap:.65rem}.site-head{gap:.5rem}.main-nav a{font-size:.7rem}}
